@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد ميلاد سعيد يا مها</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: black;
+        color: white;
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .message {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(255, 255, 255, 0.8);
+        color: black;
+        padding: 20px;
+        border-radius: 15px;
+        max-width: 90%;
+        text-align: center;
+        font-size: 1.5em;
+        z-index: 10;
+    }
+    .balloon {
+        position: absolute;
+        bottom: -150px;
+        width: 50px;
+        height: 70px;
+        background: red;
+        border-radius: 50% 50% 50% 50%;
+        animation: rise 10s linear infinite;
+    }
+    @keyframes rise {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-120vh); }
+    }
+    button {
+        position: absolute;
+        bottom: 20px;
+        z-index: 20;
+        padding: 10px 20px;
+        font-size: 1.2em;
+        background: gold;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div class="message">
+    كل عام وانتي بخير يا مها يا أجمل صديقة في العالم ❤️  
+    وعقبال مليون سنة وانتي في صحة وسعادة 🌸  
+    وربنا يريح بالك دايمًا ويعوضك عن أي حاجة عشتيها  
+    وكل سنة وانتي معايا يا أكتر حد ممنونة ليه ووقف جنبي السنة دي 🎉
+</div>
+
+<button onclick="playMusic()">🎵 شغلي الأغنية</button>
+
+<script>
+    // إنشاء بالونات عشوائية
+    for (let i = 0; i < 20; i++) {
+        let balloon = document.createElement("div");
+        balloon.classList.add("balloon");
+        balloon.style.left = Math.random() * 100 + "vw";
+        balloon.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+        document.body.appendChild(balloon);
+    }
+
+    // تشغيل الأغنية
+    function playMusic() {
+        let audio = new Audio('happy.mp3');
+        audio.play();
+    }
+</script>
+
+</body>
+</html>
